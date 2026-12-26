@@ -58,10 +58,15 @@ uv:
 #
 # Documentation
 #
-.PHONY: docs docs-view
-docs: uv
+.PHONY: docs docs-view docs-schema
+docs: uv docs-schema
 	-rm -rf docs/build
 	uv run --only-group docs make -C docs html
+
+# Generates docs/source/schema/generated from the migrations (needs tbls and the
+# PostgreSQL server binaries; see scripts/docs/build_schema_docs.sh)
+docs-schema: uv
+	uv run --only-group schema-docs scripts/docs/build_schema_docs.sh
 
 docs-view: docs
 	python3 -m http.server -ddocs/build/html/

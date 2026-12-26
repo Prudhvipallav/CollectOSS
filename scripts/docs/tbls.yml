@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: MIT
+# tbls config for the generated schema docs (docs/source/schema/generated).
+# Viewpoints are the named slices; each gets its own page and diagram.
+name: CollectOSS
+desc: CollectOSS database schema, generated from the Alembic migrations.
+# dsn and docPath are passed in by scripts/docs/build_schema_docs.sh
+format:
+  adjust: true
+er:
+  format: svg
+  distance: 1
+  comment: false
+  hideDef: true
+  showColumnTypes:
+    related: true
+    primary: true
+include:
+  - data.*
+  - operations.*
+viewpoints:
+  - id: analysts-core
+    name: "Analysts: core activity data"
+    desc: The tables most analyses start from.
+    tables: [data.repo, data.repo_groups, data.commits, data.contributors, data.issues, data.pull_requests, data.releases, data.message]
+  - id: pull-requests
+    name: Pull requests
+    desc: Pull requests and everything collected about them.
+    tables: [data.repo, data.contributors, data.pull_requests, data.pull_request_assignees, data.pull_request_commits, data.pull_request_events, data.pull_request_files, data.pull_request_labels, data.pull_request_message_ref, data.pull_request_meta, data.pull_request_repo, data.pull_request_reviewers, data.pull_request_reviews, data.pull_request_review_message_ref, data.pull_request_teams, data.message]
+  - id: issues
+    name: Issues
+    desc: Issues and their events, labels, assignees and messages.
+    tables: [data.repo, data.contributors, data.issues, data.issue_assignees, data.issue_events, data.issue_labels, data.issue_message_ref, data.message]
+  - id: commits
+    name: Commits and contributors
+    desc: Git data collected by facade, and contributor identity.
+    tables: [data.repo, data.commits, data.commit_messages, data.commit_parents, data.working_commits, data.contributors, data.contributors_aliases, data.contributor_affiliations, data.contributor_repo, data.unresolved_commit_emails]
+  - id: dependencies
+    name: Dependencies and security
+    desc: Dependency, libyear, OpenSSF scorecard and SBOM data.
+    tables: [data.repo, data.repo_dependencies, data.repo_deps_libyear, data.repo_deps_scorecard, data.repo_sbom_scans]
+  - id: admins
+    name: "Instance admins: operations"
+    desc: Users, repo groups, collection status and configuration.
+    tables: [data.repo, data.repo_groups, operations.users, operations.user_groups, operations.user_repos, operations.collection_status, operations.config, operations.client_applications, operations.forge_instance, operations.subscriptions, operations.subscription_types, operations.refresh_tokens, operations.user_session_tokens]

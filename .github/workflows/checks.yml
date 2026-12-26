@@ -11,6 +11,11 @@ jobs:
       - uses: actions/checkout@v2
       - name: Install uv
         uses: astral-sh/setup-uv@v6
+      - name: Install tbls for the generated schema docs
+        # The runner image already has the PostgreSQL server binaries and Go.
+        run: |
+          go install github.com/k1LoW/tbls@v1.98.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Ensure docs build cleanly
         # Setting `O` to pass extra options to the sphinx-build command.
         run: O="-a -E -n -W --keep-going" make docs

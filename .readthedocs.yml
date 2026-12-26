@@ -9,11 +9,20 @@ build:
   os: ubuntu-22.04  # <- add this line
   tools:
     python: "3.10"
+    # tbls, which generates the schema reference, is installed with go (it needs
+    # a newer Go than RTD offers, so go downloads the matching toolchain)
+    golang: "latest"
+  apt_packages:
+    # a throwaway database server for scripts/docs/build_schema_docs.sh
+    - postgresql
   jobs:
     post_create_environment:
       # Use uv to create a requirements file that RTD can install
       - pip install uv
-      - uv export --format requirements.txt --only-group docs -o requirements.txt
+      - uv export --format requirements.txt --only-group docs --group schema-docs -o requirements.txt
+    pre_build:
+      - go install github.com/k1LoW/tbls@v1.98.0
+      - PATH="$READTHEDOCS_VIRTUALENV_PATH/bin:$PATH" TBLS="$(go env GOPATH)/bin/tbls" scripts/docs/build_schema_docs.sh
 
 # Build documentation in the docs/ directory with Sphinx
 sphinx:

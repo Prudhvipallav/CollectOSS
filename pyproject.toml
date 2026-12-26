@@ -106,6 +106,24 @@ docs = [
     "sphinxcontrib-openapi==0.8.3",
     "sphinxcontrib-redoc==1.6.0",
     "sphinxext-opengraph[social-cards]>=0.13.0",
+    # renders the generated schema reference (tbls writes markdown)
+    "myst-parser==3.0.1",
+]
+# What scripts/docs/build_schema_docs.sh needs to run the Alembic migrations,
+# without installing the whole project (and its ML packages) in the docs build.
+schema-docs = [
+    "alembic>=1.17.1",
+    "alembic-utils==0.8.8",
+    "celery~=5.5",
+    "httpx==0.23.0",
+    "numpy==1.26.0",
+    "psycopg2-binary==2.9.9",
+    "python-dotenv>=1.2.1",
+    "redis==4.3.3",
+    "SQLAlchemy==2.0.22",
+    "tenacity==8.3.0",
+    "typing-extensions>=4.7",
+    "Werkzeug~=2.0.0",
 ]
 
 [project.scripts]
